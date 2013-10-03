@@ -79,4 +79,16 @@
     ], 'unsubscribing should work.');
   });
 
+  test('wildcards', function () {
+    $.subscribe('stuff/happens/here', this.createHandler('stuffHappens'));
+    $.subscribe('stuff/*/here', this.createHandler('stuffHere'));
+    $.subscribe('stuff/happens/*', this.createHandler('stuff'));
+    $.publish('stuff/happens/here', [1]);
+    deepEqual(this.result, [
+      ['stuffHappens', 1],
+      ['stuffHere', 1],         //more general handled first
+      ['stuff', 1]              //more specific handled later
+    ], 'subscribing should work for single wildcards');
+  });
+
 }(jQuery));
