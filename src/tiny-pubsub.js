@@ -13,6 +13,11 @@
   $.subscribe = function() {
     o.on.apply(o, arguments);
   };
+  
+  $.subscribe_once = function() {
+    o.one.apply(o, arguments);
+  };
+  
 
   $.unsubscribe = function() {
     o.off.apply(o, arguments);
